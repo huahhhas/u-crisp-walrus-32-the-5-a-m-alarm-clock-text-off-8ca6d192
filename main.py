@@ -1,19 +1,25 @@
-"""The 5 A.M. Alarm Clock Text-Off.
+#!/usr/bin/env python3
+"""The 5 A.M. Alarm Clock Text-Off entry.
 
-Writes one short funny line -- the text a cheerful, faintly smug alarm
-clock would send its owner at 5 a.m. -- to /output/entry.txt.
-Gate: UTF-8, 1-140 characters, ending with a period.
+Writes one short line: the text an alarm clock sends its owner at 5 A.M.
+Avoids the worn pillow/coffee/snooze clusters; a cheerful, smug appliance
+announces a fait accompli instead.
 """
+import os
 
-ENTRY = (
-    "It's 5 a.m. I cancelled your dreams, stayed up all night for the privilege, "
-    "and honestly, this is the highlight of my day."
+# Revision: name the bed (not just the blanket), stamp it 5:00 so the
+# 5 A.M. setting is explicit, and end on the smug fait accompli --
+# the negotiation was closed before the owner woke up.
+LINE = (
+    "Good morning! Your bed just resigned at 5:00, "
+    "and I accepted on your behalf before you could negotiate."
 )
 
 
 def main() -> None:
+    os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+        f.write(LINE)
 
 
 if __name__ == "__main__":
